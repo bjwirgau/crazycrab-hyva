@@ -1,0 +1,66 @@
+##
+## Magento 2 – .gitignore
+##
+
+# ── Dependencies ──────────────────────────────────────────────────────────────
+/vendor/
+
+# ── Generated / compiled files ────────────────────────────────────────────────
+/generated/
+/var/cache/
+/var/composer_home/
+/var/log/
+/var/page_cache/
+/var/session/
+/var/tmp/
+/var/view_preprocessed/
+
+# ── Static assets (built at deploy time via setup:static-content:deploy) ──────
+/pub/static/
+!/pub/static/.htaccess
+
+# ── Uploaded media (managed separately or via CDN) ───────────────────────────
+/pub/media/
+!/pub/media/.htaccess
+
+# ── Sensitive configuration ───────────────────────────────────────────────────
+/app/etc/env.php
+/app/etc/config.php
+
+# Keep the sample so developers know what fields are expected
+!/app/etc/config.php.sample
+
+# Composer auth (contains private repo credentials)
+/auth.json
+
+# ── IDE / OS files ────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# ── Node / frontend build tooling ─────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-error.log
+.pnpm-debug.log
+
+# Hyvä Tailwind build artifacts (committed CSS lives in web/css/styles.css)
+/vendor/hyva-themes/magento2-default-theme/web/tailwind/node_modules/
+app/design/frontend/**/web/tailwind/node_modules/
+
+# ── PHP tooling ───────────────────────────────────────────────────────────────
+.phpunit.result.cache
+.php-cs-fixer.cache
+.phpstan/
+
+# ── Magento deployment / install artifacts ────────────────────────────────────
+/pub/errors/local.xml
+install.log
+
+# ── Magento dev folder ────────────────────────────────────────────────────────
+dev/
+phpserver/
+setup/
